@@ -1,0 +1,71 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="studenty2.Views.MainMenuView">
+
+  <Grid>
+    <Border Background="#f0f3f8" />
+
+    <Border Background="White" Margin="20" CornerRadius="15">
+      <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" Margin="20,20,20,10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+
+          <TextBlock Grid.Column="0"
+                     Text="Университетская система"
+                     FontSize="24"
+                     FontWeight="Bold"
+                     Foreground="#2c3e50"
+                     VerticalAlignment="Center"/>
+
+          <Button Grid.Column="1"
+                  Name="LogoutBtn"
+                  Content="Выход"
+                  Background="#e74c3c"
+                  Foreground="White"
+                  Padding="25,12"
+                  CornerRadius="8"
+                  FontWeight="Bold"
+                  VerticalAlignment="Center"/>
+        </Grid>
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="15"
+                    Margin="20">
+          <Button Name="StudentsBtn"
+                  Content="Студенты"
+                  Background="#3498db"
+                  Foreground="White"
+                  Padding="40,15"
+                  CornerRadius="10"
+                  FontWeight="Bold"/>
+          <Button Name="ExamsBtn"
+                  Content="Экзамены"
+                  Background="#2ecc71"
+                  Foreground="White"
+                  Padding="40,15"
+                  CornerRadius="10"
+                  FontWeight="Bold"/>
+          <Button Name="DisciplinesBtn"
+                  Content="Дисциплины"
+                  Background="#f39c12"
+                  Foreground="White"
+                  Padding="40,15"
+                  CornerRadius="10"
+                  FontWeight="Bold"/>
+          <Button Name="TeachersBtn"
+                  Content="Преподаватели"
+                  Background="#9b59b6"
+                  Foreground="White"
+                  Padding="40,15"
+                  CornerRadius="10"
+                  FontWeight="Bold"/>
+        </StackPanel>
+        <ContentControl Name="MainContent" Grid.Row="2" Margin="20"/>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

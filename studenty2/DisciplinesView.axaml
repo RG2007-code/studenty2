@@ -1,0 +1,93 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             xmlns:local="clr-namespace:studenty2.Views"
+             x:Class="studenty2.Views.DisciplinesView"
+             x:DataType="local:DisciplineItem">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Grid.Row="0"
+               Text="Управление дисциплинами"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="#2c3e50"
+               Margin="20,20,20,10"/>
+
+    <!-- Панель поиска и сортировки -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,0,20,20" Spacing="15">
+      <TextBox Name="SearchBox"
+               Watermark="Поиск по названию, кафедре..."
+               Width="400"
+               Padding="12,10"
+               CornerRadius="8"/>
+      
+      <ComboBox Name="SortComboBox"
+                SelectedIndex="0"
+                Width="180"
+                Padding="10,8"
+                CornerRadius="8">
+        <ComboBoxItem Content="Без сортировки"/>
+        <ComboBoxItem Content="А-Я (по названию)"/>
+        <ComboBoxItem Content="Я-А (по названию)"/>
+      </ComboBox>
+    </StackPanel>
+
+    <dg:DataGrid Grid.Row="3"
+                 Name="DisciplinesGrid"
+                 Margin="20,0,20,20"
+                 AutoGenerateColumns="False"
+                 CanUserResizeColumns="True"
+                 CanUserReorderColumns="True"
+                 IsReadOnly="True"
+                 Background="White"
+                 BorderBrush="#dee2e6"
+                 BorderThickness="1">
+
+      <dg:DataGrid.Columns>
+        <dg:DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+        <dg:DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="250"/>
+        <dg:DataGridTextColumn Header="Часы" Binding="{Binding Hours}" Width="100"/>
+        <dg:DataGridTextColumn Header="Кафедра" Binding="{Binding DepartmentName}" Width="200"/>
+      </dg:DataGrid.Columns>
+
+    </dg:DataGrid>
+
+    <StackPanel Grid.Row="4"
+                Name="AdminPanel"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                Spacing="15"
+                Margin="20">
+      <Button Name="AddBtn"
+              Content="ДОБАВИТЬ"
+              Background="#3124d9"
+              Foreground="White"
+              Padding="30,12"
+              CornerRadius="8"
+              FontWeight="Bold"/>
+      <Button Name="EditBtn"
+              Content="РЕДАКТИРОВАТЬ"
+              Background="#c616ec"
+              Foreground="White"
+              Padding="30,12"
+              CornerRadius="8"
+              FontWeight="Bold"/>
+      <Button Name="DeleteBtn"
+              Content="УДАЛИТЬ"
+              Background="#e74c3c"
+              Foreground="White"
+              Padding="30,12"
+              CornerRadius="8"
+              FontWeight="Bold"/>
+    </StackPanel>
+
+  </Grid>
+</UserControl>
